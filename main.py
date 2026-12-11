@@ -1,0 +1,25 @@
+"""Donut Duel: Recipes Go Head to Head — make.fun entry.
+
+Choice and revision: Yeast donut with exact grams, a thermometer-led fry at 175C, and a matched vanilla glaze; brown butter gives distinction without gimmick. Revised to state milk temperature, proof cues, oil range and drain/rest times so a beginner need not guess.
+Gate: UTF-8 text, 1-1000 characters, not only whitespace. Entry is 961 characters.
+"""
+
+import os
+from pathlib import Path
+
+ENTRY = 'Brown-Butter Vanilla Donuts (makes 8)\nDough: 280g bread flour, 35g sugar, 5g instant yeast, 4g fine salt, 120ml milk warmed to 38C, 1 egg (50g), 40g brown butter, cooled, 1 tsp vanilla. (Brown 50g butter until amber; use 40g.)\nGlaze: 120g icing sugar, 25ml milk, 1 tsp vanilla, pinch of salt.\n1. Whisk flour, sugar, yeast and salt. Add milk, egg and vanilla; mix to a shaggy dough. Knead 3 minutes, then knead in brown butter a spoonful at a time, 6-8 minutes total, until smooth and elastic.\n2. Cover and proof 60-75 minutes, until doubled. Roll 1.2cm thick on a floured surface; cut 8cm rounds with 2.5cm holes. On floured parchment, cover, proof 30-40 minutes until puffy; a fingertip dent should spring back slowly.\n3. Heat 5cm neutral oil to 175C. Fry 2-3 donuts at a time, 45-60 seconds per side, until deep golden (oil 170-180C). Drain on a rack 2 minutes.\n4. Whisk glaze smooth. Dip warm donuts, drain excess, rest 10 minutes. Best warm, within 4 hours.'
+CAP = 1000
+
+
+def main() -> None:
+    assert ENTRY.strip(), "entry must not be blank"
+    assert 1 <= len(ENTRY) <= CAP, f"entry length {len(ENTRY)} exceeds gate cap {CAP}"
+    assert ENTRY.count(chr(10)) >= 1
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    print(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
